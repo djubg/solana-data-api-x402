@@ -25,6 +25,33 @@ Expect HTTP 402 with the price and payment terms in the `PAYMENT-REQUIRED` heade
 
 [Request an integration trial](https://github.com/djubg/solana-data-api-x402/issues/new?title=Integration%20trial). Include what your bot or app needs to check, which language you use, and your approximate request volume. Share public example inputs only.
 
+## Example risk report
+
+This is an excerpt generated from the report code with simulated inputs. It shows the response shape for integration testing.
+
+```json
+{
+  "verdict": "caution",
+  "score": 59,
+  "red_flags": [
+    "Mint authority active",
+    "Low liquidity",
+    "No website or social links listed"
+  ],
+  "token": {
+    "transfer_fee": {
+      "pct": 1.5
+    }
+  },
+  "holders": {
+    "top10_pct": 68
+  },
+  "liquidity": {
+    "total_liquidity_usd": 4200
+  }
+}
+```
+
 ## x402 client example
 
 The example below signs and submits a real payment if you configure it with a funded Solana wallet. Use the quote-only request above to check pricing without a wallet.
