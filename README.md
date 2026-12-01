@@ -1,20 +1,33 @@
-# Solana Data API for AI agents (x402)
+# Solana Token Risk API for bots and AI agents (x402)
 
-Pay-per-call Solana data for AI agents and bots. **USDC on Solana via [x402](https://x402.org)** — no account, no API key, no subscription.
+Check a Solana token from its mint address. The full report includes a risk verdict with reasons, mint and freeze authorities, holder concentration, liquidity and Token-2022 transfer fees. The API quotes each call in USDC through [x402](https://x402.org) on Solana or Base.
 
 **Base URL:** https://solana-token-check.vercel.app · [Docs](https://solana-token-check.vercel.app/docs/) · [OpenAPI](https://solana-token-check.vercel.app/openapi.json) · [llms.txt](https://solana-token-check.vercel.app/llms.txt)
 
 | Endpoint | What you get | Price |
 |---|---|---|
+| `GET /v1/report/{mint}` | Full risk report with a verdict, red flags, creator and market data | 0.04 USDC |
 | `GET /v1/token/{mint}` | Risk check: mint/freeze authority, top holders, liquidity, pair age, score 0-100 | ~0.001 USDC |
 | `GET /v1/price/{mint}` | Price feed: USD price, 5m/1h/6h/24h change, volume & liquidity across all DEX pairs, FDV, market cap | ~0.001 USDC |
 | `GET /v1/trending` | Trending Solana tokens with quick risk flags | ~0.002 USDC |
 | `GET /v1/new` | Newest Solana tokens with risk flags | ~0.002 USDC |
 | `GET /v1/wallet/{address}` | Wallet snapshot: SOL balance, holdings valued in USD | ~0.002 USDC |
 
-Prices are kept at or below half the x402 market median.
+## Check a price and request an integration trial
 
-## Quick start
+This request reads the price quote without signing a transaction.
+
+```bash
+curl -i 'https://solana-token-check.vercel.app/v1/report/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263'
+```
+
+Expect HTTP 402 with the price and payment terms in the `PAYMENT-REQUIRED` header. The live quote is the source of truth for the current price.
+
+[Request an integration trial](https://github.com/djubg/solana-data-api-x402/issues/new?title=Integration%20trial). Include what your bot or app needs to check, which language you use, and your approximate request volume. Share public example inputs only.
+
+## x402 client example
+
+The example below signs and submits a real payment if you configure it with a funded Solana wallet. Use the quote-only request above to check pricing without a wallet.
 
 ```bash
 npm install
@@ -32,4 +45,4 @@ Any x402-paying MCP server (for example AgentCash) can call this API: give it th
 ## Notes
 
 - Data comes from public Solana RPC and DexScreener. Automated data, **not financial advice**.
-- Listed on [x402scan](https://www.x402scan.com).
+- Listings for this API are available on [402radar](https://402radar.io/solana-token-check.vercel.app) and [x402 Trust](https://x402-trust.com/provider/solana-token-check.vercel.app).
