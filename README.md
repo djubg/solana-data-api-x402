@@ -52,16 +52,18 @@ This is an excerpt generated from the report code with simulated inputs. It show
 }
 ```
 
-## x402 client example
+## Buy the full risk report with the x402 client
 
-The example below signs and submits a real payment if you configure it with a funded Solana wallet. Use the quote-only request above to check pricing without a wallet.
+With a funded Solana wallet, the command below signs and submits a real payment for the full risk report (0.04 USDC at the current quote). Use the quote-only request above to check pricing without a wallet.
 
 ```bash
 npm install
-SOLANA_PRIVATE_KEY=<base58 secret key of a wallet with a little USDC> node example.mjs DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263
+SOLANA_PRIVATE_KEY='YOUR_BASE58_SECRET_KEY' node example.mjs DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 --report
 ```
 
 `example.mjs` wraps `fetch` with `@x402/fetch`: the first request gets HTTP 402, the client signs a USDC payment and retries automatically.
+
+Without `--report`, the script calls the separate price feed instead.
 
 Use a dedicated wallet with only a few cents of USDC. Never commit your key.
 
