@@ -1,5 +1,9 @@
 # Solana Token Risk API for bots and AI agents (x402)
 
+[**Open the free report demo**](https://solana-token-risk-free-demo.dju-solana-data.workers.dev/) or [download the sample JSON](https://solana-token-risk-free-demo.dju-solana-data.workers.dev/sample-report.json). Both use simulated data and need no wallet, funds, or signup.
+
+> For integration evaluation, use the free demo or the quote-only request below. Do not send a real payment while the seller setup is being finalized. The legacy `example.mjs` client can sign and submit a real mainnet payment when supplied with a funded key; it is not the free demo.
+
 Check a Solana token from its mint address. The full report includes a risk verdict with reasons, mint and freeze authorities, holder concentration, liquidity and Token-2022 transfer fees. The API quotes each call in USDC through [x402](https://x402.org) on Solana or Base.
 
 **Base URL:** https://solana-token-check.vercel.app · [Docs](https://solana-token-check.vercel.app/docs/) · [OpenAPI](https://solana-token-check.vercel.app/openapi.json) · [llms.txt](https://solana-token-check.vercel.app/llms.txt)
@@ -51,25 +55,6 @@ This is an excerpt generated from the report code with simulated inputs. It show
   }
 }
 ```
-
-## Buy the full risk report with the x402 client
-
-With a funded Solana wallet, the command below signs and submits a real payment for the full risk report (0.04 USDC at the current quote). Use the quote-only request above to check pricing without a wallet.
-
-```bash
-npm install
-SOLANA_PRIVATE_KEY='YOUR_BASE58_SECRET_KEY' node example.mjs DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 --report
-```
-
-`example.mjs` wraps `fetch` with `@x402/fetch`: the first request gets HTTP 402, the client signs a USDC payment and retries automatically.
-
-Without `--report`, the script calls the separate price feed instead.
-
-Use a dedicated wallet with only a few cents of USDC. Never commit your key.
-
-## From an AI agent (MCP)
-
-Any x402-paying MCP server (for example AgentCash) can call this API: give it the base URL, it discovers the endpoints from `openapi.json` and pays per call.
 
 ## Notes
 
